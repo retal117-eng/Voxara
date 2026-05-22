@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Voxara</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0f172a;
+  color:white;
+  text-align:center;
+}
+
+.container{
+  max-width:600px;
+  margin:auto;
+  padding:20px;
+}
+
+.box{
+  background:#1e293b;
+  padding:20px;
+  margin:15px 0;
+  border-radius:15px;
+}
+
+button{
+  padding:10px 15px;
+  margin:8px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Voxara AI</h1>
+
+<div class="box">
+<p id="text">Read this sentence: Learning becomes easier with audio support.</p>
+
+<button onclick="speakText()">🔊 Listen</button>
+<button onclick="startRecording()">🎤 Record</button>
+
+<p id="status"></p>
+</div>
+
+<div class="box">
+<h3>Quick Test</h3>
+<p>How did you understand better?</p>
+
+<button onclick="result('audio')">Audio</button>
+<button onclick="result('text')">Text</button>
+<button onclick="result('both')">Both</button>
+
+<p id="output"></p>
+</div>
+
+</div>
+
+<script>
+
+// 🔊 TEXT TO SPEECH
+function speakText(){
+  let msg = new SpeechSynthesisUtterance();
+  msg.text = document.getElementById("text").innerText;
+  msg.lang = "en-US";
+  window.speechSynthesis.speak(msg);
+}
+
+// 🎤 VOICE INPUT
+function startRecording(){
+
+  let status = document.getElementById("status");
+
+  if(!('webkitSpeechRecognition' in window)){
+    status.innerHTML = "Voice not supported in this browser";
+    return;
+  }
+
+  let recognition = new webkitSpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.start();
+
+  status.innerHTML = "Listening...";
+
+  recognition.onresult = function(event){
+    let speech = event.results[0][0].transcript;
+    status.innerHTML = "You said: " + speech;
+
+    setTimeout(()=>{
+      document.getElementById("output").innerHTML =
+      "Mini test unlocked ✔️ Choose your learning style.";
+    },1000);
+  };
+}
+
+// 🧠 RESULT
+function result(type){
+  let output = document.getElementById("output");
+
+  if(type === "audio"){
+    output.innerHTML = "You learn better with AUDIO. Use listening tools more.";
+  }
+  else if(type === "text"){
+    output.innerHTML = "You prefer TEXT learning. Use highlighted reading.";
+  }
+  else{
+    output.innerHTML = "You learn best with BOTH audio and text.";
+  }
+}
+
+</script>
+
+</body>
+</html>
